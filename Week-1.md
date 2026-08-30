@@ -1,7 +1,7 @@
 # Module One:
 ## Lecture
 
-### Vocab
+### Vocab:
 * Data breaches: large-scale exposure of sensitive customer information
 * Malware: malicious software that is meant to damage your systems/steal information
 * Ransomware: locks all files unless you pay the ransom
@@ -149,3 +149,9 @@ Related ideas together:
 * Be part of normal management.
 * Be cost-effective.
 * Give system owners security responsibilities beyond just their own organization.
+
+# Module 2
+## Lecture
+
+### Vocab:
+*
