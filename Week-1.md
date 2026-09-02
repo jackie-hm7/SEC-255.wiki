@@ -1,5 +1,4 @@
-# Module One:
-## Lecture
+## Lecture (Mod 1)
 
 ### Vocab:
 * Data breaches: large-scale exposure of sensitive customer information
@@ -151,7 +150,7 @@ Related ideas together:
 * Give system owners security responsibilities beyond just their own organization.
 
 # Module 2
-## Lecture
+## Lecture (Mod 2)
 
 ### Vocab:
 *
