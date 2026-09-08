@@ -1,4 +1,4 @@
-## Lecture (Mod 3)
+## Lecture (Mod 2)
 
 ### Vocab:
 * 
