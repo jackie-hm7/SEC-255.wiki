@@ -3,6 +3,10 @@
 ### Vocab:
 * 
 
+## Reading
+### Chapter 4
+
+
 ## Week 2 Assignment
 ### Answer the following:
 
