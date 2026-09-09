@@ -148,9 +148,3 @@ Related ideas together:
 * Be part of normal management.
 * Be cost-effective.
 * Give system owners security responsibilities beyond just their own organization.
-
-# Module 2
-## Lecture (Mod 2)
-
-### Vocab:
-*
