@@ -1,7 +1,119 @@
 ## Lecture (Mod 3)
 
-### Vocab:
-* 
+# Module 3 – Access Controls
+
+## Vocab
+
+* Access Control (AC): Controls access to computers, data, and networks.
+* DAC: Discretionary Access Control, access for specific individuals.
+* MAC: Mandatory Access Control, access determined by required rules.
+* RBAC: Role Based Access Control, access based on a person's job/role.
+* ABAC: Attribute Based Access Control, access based on attributes/conditions.
+* ACL (Access Control List): Determines which users/processes are allowed access.
+* AAA: Authentication, Authorization, Accounting
+* IDAM (Identity and Access Management): Processes, technologies, and policies for managing digital identities and authentication/authorization.
+
+## Notes
+
+### What Access Control Protects Against
+
+* Unauthorized access to information
+* Unauthorized modification
+* Unauthorized destruction
+
+Basically, any type of access to information needs to be protected.
+
+### Three Main Areas of Access Control
+
+* Network Access → access to the network
+* System Access → servers, printers, and other shared devices
+* Data Access → files, documents, databases
+
+All should be **restricted, protected, and monitored**.
+
+### Access Control Layers
+
+* Administrative controls → policies/procedures
+* Technical controls
+* Physical controls
+
+### Administrative Controls
+
+* Policies and procedures drive access control.
+* Roles and responsibilities need to be clearly defined.
+* Separation of duties is necessary.
+* Access rights can be different for individuals or groups.
+
+### Access Rights
+
+Different users may have different permissions:
+
+* Read-only
+* Modify/change
+* Create files
+* Delete files
+
+### Technical Controls
+
+Examples:
+
+* Passwords
+* Smart cards
+* Encryption
+* Routers/switches/cables
+* Operating systems
+* Applications and services
+* Data
+
+### Physical Controls
+
+Examples:
+
+* Network segregation
+* Electric fences
+* CCTV
+* Intrusion detection sensors
+* Security guards
+* Badges/IDs
+* Biometrics
+
+### ACL
+
+An Access Control List specifies who/what is allowed access.
+
+File system permissions are an example of an ACL:
+
+* Read
+* Write
+* Modify
+* Execute
+
+### Network ACL
+
+* Usually configured on routers or switches.
+* Checks network packets when they arrive.
+* Filters unwanted traffic.
+* Can simply permit or deny hosts.
+* Less sophisticated than a firewall.
+
+### AAA
+
+* Authentication Verifies users.
+* Authorization Enforces policies and access.
+* Accounting Measures resources users consume.
+
+Can involve things like names, passwords, certificates, time restrictions, resource restrictions, and logged usage.
+
+### IDAM
+
+Identity and Access Management manages:
+
+* Digital identities
+* Authentication
+* Authorization
+* User access
+
+It involves **people, processes, and technology** and aims to provide the **correct information to the right user at the right time**.
 
 ## Reading
 ### Chapter 6
