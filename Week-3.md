@@ -115,8 +115,8 @@ Identity and Access Management manages:
 
 It involves people, processes, and technology and aims to provide the correct information to the right user at the right time.
 
-## Reading
-### Chapter 6
+# Reading
+## Chapter 6
 
 
 ## Access Control Lab (Part 1)
