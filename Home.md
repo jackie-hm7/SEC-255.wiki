@@ -6,3 +6,5 @@ This is my tech journal for SEC-250 FA26. It will include labs done in class and
 ## [Week 2](https://github.com/jackie-hm7/SEC-255/wiki/Week-2)
 
 ## [Week 3](https://github.com/jackie-hm7/SEC-255/wiki/Week-3)
+
+## [Week 4](https://github.com/jackie-hm7/SEC-255/wiki/Week-4)
