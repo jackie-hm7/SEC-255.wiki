@@ -91,8 +91,251 @@ Plans should identify responsibilities and be **tested** to make sure they actua
 
 Different frameworks may use different layers, but they have core layering concepts in common.
 
-# Reading
-## Chapter 4
+# Chapter 4 – Access Controls
+
+## Vocab
+
+* Access Control: A security feature that controls access to systems and resources.
+* Authentication: Verifying the identity of a user or host.
+* Authorization: Determining what a user is allowed to access based on their role.
+* DAC: Discretionary Access Control, access is based on the resource owner's decision.
+* MAC: Mandatory Access Control, access is based on security clearance and information classification.
+* RBAC: Role Based Access Control, access is based on a person's role and responsibilities.
+* ABAC: Attribute Based Access Control, access is based on multiple attributes and conditions.
+* ACL: Access Control List, rules that allow or deny access to resources.
+* AAA: Authentication, Authorization, and Accounting.
+* RADIUS: Protocol used for centralized AAA for network access.
+* TACACS+: Authentication protocol that separates authentication and authorization.
+* LDAP: Lightweight Directory Access Protocol, used as a central directory for user authentication and authorization.
+* Active Directory: Microsoft service that provides centralized authentication and authorization.
+* IDAM: Identity and Access Management, processes, technologies, and policies for managing digital identities and access.
+* SSO: Single Sign-On, allows a user to authenticate once and access multiple applications.
+
+## Notes
+
+### What Access Control Protects Against
+
+* Unauthorized access to information
+* Unauthorized modification of information
+* Unauthorized destruction of information
+
+Access can be physical or logical, so both need to be restricted and protected.
+
+### Authentication and Authorization
+
+* Authentication → verifies who a user is.
+* Authorization → determines what the user is allowed to access.
+* Authentication comes before authorization.
+* Username and password are common authentication methods.
+* Authentication can also use things such as smartcards, fingerprints, digital signatures, and certificates.
+
+### Confidentiality and Data Integrity
+
+* Different information has different levels of sensitivity.
+* Access controls help make sure only appropriate users can access sensitive information.
+* Data integrity means information is correct, complete, and protected from unauthorized changes.
+* Data integrity can be protected with:
+  * Checksums
+  * File integrity software
+  * Encryption
+* Logs can be used to monitor access and investigate unauthorized activity.
+
+### Three Types of Access
+
+* Network Access → access to network resources.
+* System Access → access to servers, printers, and other shared devices.
+* Data Access → access to files, documents, and databases.
+
+All three should be **restricted, protected, and monitored**.
+
+### Need-to-Know and Need-to-Do
+
+* Users should only receive the access they need for their job.
+* Different users can have different access levels.
+* Internal users may have full access while external users or contractors may have read-only access.
+* Resources can have classifications such as confidential, private, public, or internal use only.
+* Access should be based on roles, responsibilities, and job functions.
+
+## Access Control Layers
+
+### Administrative Controls
+
+* Based on policies and processes.
+* Define roles and responsibilities.
+* Include segregation of duties.
+* Access Control Policies define how an organization handles access.
+
+### Segregation of Duties
+
+* Important responsibilities should be divided between different people.
+* Helps prevent fraud and violations of organizational policies.
+
+### Technical Controls
+
+* Implemented through technology.
+* Examples:
+  * Passwords
+  * Smartcards
+  * Encryption
+  * Network access controls
+  * System access controls
+
+### Physical Controls
+
+* Protect physical access to systems and information.
+* Examples:
+  * Security guards
+  * Badges
+  * Biometric controls
+  * CCTV
+  * Physical network segregation
+  * Perimeter security
+
+## Technical Access Controls
+
+### Passwords
+
+* Passwords can be static or dynamic.
+* Static passwords stay the same for each login.
+* Dynamic passwords are generated each time they are needed.
+* Weak passwords can be guessed or cracked.
+
+### Smartcards
+
+* Add another layer of security to passwords.
+* Can use technologies such as RFID or chip-based cards.
+
+### Encryption
+
+* Protects confidentiality and integrity.
+* Requires a key to decipher the information.
+* Can protect both stored and transmitted information.
+
+### Network Access
+
+* Network devices should have default passwords changed.
+* Strong authentication should be used.
+* Unwanted or unused ports should be closed.
+* Network equipment should only establish connections with authentic or valid systems.
+
+### System Access
+
+* Access to operating systems and applications should follow need-to-know and need-to-do principles.
+* Giving every user administrative privileges should be avoided.
+* Applications should not give users unlimited access.
+
+## Access Control Models
+
+### DAC
+
+* The resource owner decides who gets access and what they can access.
+* Uses a need-to-know model.
+* ACLs are an example of DAC.
+
+### MAC
+
+* Access is based on security clearance and information classification.
+* Higher clearance can access lower-level information, but lower clearance cannot access higher-level information.
+* Still uses need-to-know or need-to-use.
+* Often used in government organizations.
+
+### RBAC
+
+* Access is based on a person's role and responsibilities.
+* Users receive access based on what they need to do for their job.
+* Different roles can have different read, write, or modify permissions.
+* The chapter says RBAC works well for companies with high employee turnover.
+
+### ABAC
+
+* Access is based on multiple attributes.
+* Attributes can include:
+  * User identity or role
+  * Device
+  * File or database
+  * Location
+  * Time
+* Policies determine what operations are allowed and under what conditions.
+* ABAC can dynamically make access decisions.
+* It is more complex to implement but can provide more detailed access control.
+
+## Access Control Lists
+
+### File System ACLs
+
+Files have three basic rights:
+
+* Read → view the contents of a file.
+* Write → modify the file.
+* Execute → run a program or script.
+
+Access can be assigned to individual users or groups.
+
+### Network ACLs
+
+* Filter network traffic.
+* Can permit or deny traffic.
+* Usually configured on routers or switches.
+* Rules can use source IP, destination IP, and traffic type.
+* Packets are checked against the ACL rules and then permitted or denied.
+
+## AAA Framework
+
+* Authentication → identifies and verifies the user.
+* Authorization → determines what the user is allowed to do.
+* Accounting → records resource usage and activity for auditing, billing, or cost allocation.
+
+AAA can collect information such as:
+
+* User identities
+* Data transmitted and received
+* Commands executed
+* Start and end times
+
+Protocols used with AAA include RADIUS, TACACS+, and Kerberos.
+
+## RADIUS and TACACS+
+
+* RADIUS provides centralized AAA for network access.
+* A central RADIUS server maintains user profiles and access information.
+* TACACS+ is an authentication protocol commonly used for remote network access.
+* RADIUS uses UDP.
+* TACACS+ uses TCP.
+* RADIUS combines authentication and authorization in a user profile.
+* TACACS+ separates authentication and authorization.
+
+## LDAP and Active Directory
+
+### LDAP
+
+* Used as a central directory for user authentication and authorization.
+* Can store information about users and their roles.
+* Uses a client/server model.
+* Allows organizations to manage users through one central directory.
+
+### Active Directory
+
+* Microsoft service that provides authentication and authorization.
+* Stores information about users, systems, resources, and groups.
+* Objects are managed centrally and organized into organizational units.
+* Uses Group Policy settings.
+
+## IDAM
+
+* Identity and Access Management manages digital identities and access.
+* Helps protect resources from unauthorized access.
+* Goal: provide the right user with the right information at the right time.
+* Includes:
+  * Authentication
+  * Authorization
+  * User management
+  * Data management
+* Technologies related to IDAM include Active Directory, SSO, password managers, STS, OAuth, and RBAC.
+
+### Single Sign-On
+
+* SSO allows a user to enter their credentials once and access multiple applications.
+* The user does not have to repeatedly enter their login information during the session.
 
 
 # Week 2 Assignment
