@@ -113,7 +113,7 @@ Identity and Access Management manages:
 * Authorization
 * User access
 
-It involves **people, processes, and technology** and aims to provide the **correct information to the right user at the right time**.
+It involves people, processes, and technology and aims to provide the correct information to the right user at the right time.
 
 ## Reading
 ### Chapter 6
