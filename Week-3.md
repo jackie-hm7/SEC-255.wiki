@@ -115,8 +115,300 @@ Identity and Access Management manages:
 
 It involves people, processes, and technology and aims to provide the correct information to the right user at the right time.
 
-# Reading
-## Chapter 6
+# Lecture (Chapter 6)
+
+# Chapter 6 – Application and Web Security
+
+## Vocab
+
+* Application Security: Protecting software, applications, and the data they use.
+* Input Validation: Checking that inputs are complete, accurate, within acceptable values, and properly formatted.
+* SQL Injection: An attack that uses unvalidated input to interact with a database in unintended ways.
+* Command Injection: An attack that uses input to gain access to the underlying web server's shell.
+* Buffer Overflow: Occurs when an application writes more data to a memory location than it can hold.
+* XSS (Cross-Site Scripting): An attack where a malicious client-side script is embedded in a web form and executed in another user's browser.
+* Cookie Poisoning: An attack where an attacker steals or modifies a cookie to carry out unauthorized actions.
+* Session Hijacking: Taking over a user's existing session.
+* SSL: Secure Socket Layer, used to secure communication between a web server and browser.
+* Digital Certificate: Used to authenticate a web server as legitimate.
+* TLS: Transport Layer Security, an improvement of SSL.
+* Least Privilege: Giving users, processes, or applications only the privileges they actually need.
+
+## Notes
+
+### Common Application Vulnerabilities
+
+* Misconfiguration
+* Unvalidated inputs
+* Coding defects/errors
+* Man-in-the-middle attacks
+* Man-in-the-browser attacks
+* Session hijacking
+* Weak encryption keys
+* Weak/default passwords
+* Weak authentication
+* SQL injection
+* Buffer overflows
+
+### Eight Characteristics of Application Security
+
+* Completeness of inputs
+* Correctness of inputs
+* Completeness of processing
+* Correctness of processing
+* Completeness of updates
+* Correctness of updates
+* Integrity of data in storage
+* Integrity of data in transmission
+
+### Completeness vs. Correctness
+
+* Completeness → making sure all required information or processing is present.
+* Correctness → making sure the information or processing is accurate.
+* Incomplete inputs or processing can cause transactions to fail or only partially complete.
+* Incorrect inputs or processing can cause inaccurate or unreliable results.
+* Critical applications should check both completeness and correctness.
+
+### Data in Storage
+
+* Data should not be directly modified without authorized application controls.
+* Unauthorized changes to stored data can affect the integrity and credibility of the application.
+* Protection can include:
+  * Record/database checksums
+  * Strong logging
+  * Regular integrity checks
+  * Restricting modifications to normal application interfaces
+
+### Data in Transmission
+
+* Data transmitted between systems can be exposed to attacks.
+* Man-in-the-middle and man-in-the-browser attacks can modify transmitted data.
+* Critical data should be securely transmitted using encryption.
+
+## Application Design and Development
+
+* Security should be considered throughout the entire application design and development life cycle.
+* Requirements gathering and architecture/design should include security and integrity requirements.
+* Risk assessment should be performed during each phase.
+* Risk controls can be built into the application or into procedures.
+* Secure coding standards should be followed.
+* Third-party tools, operating systems, databases, and other underlying platforms can also introduce security issues.
+* Testing should include:
+  * Unit Testing
+  * System Testing
+  * Integrated Testing
+  * Regression Testing
+* Testing should check both what the application should do and what it should not do.
+
+### Secure Development Guidelines
+
+* Understand and document security requirements.
+* Include security requirements in architecture and design.
+* Follow secure coding standards.
+* Validate inputs, including boundaries, allowed values, and format.
+* Use strong login mechanisms.
+* Encrypt sensitive data during transmission.
+* Use the Least Privilege Principle.
+* Handle errors and exceptions appropriately.
+* Configure all settings appropriately.
+* Use vetted algorithms.
+* Use counter checks for critical processing.
+* Remove unwanted or unused functions.
+* Have proper logout mechanisms.
+* Use secure protocols.
+* Maintain logging and auditing.
+* Use strong configuration management.
+* Perform strong testing.
+* Maintain strong control over software releases.
+
+## Web Applications
+
+A typical web application has three main parts:
+
+* Client tier → web browser
+* Business layer → application server
+* Data layer → database/server
+
+Web servers host websites and serve requested web pages. HTTP and HTTPS are commonly used for communication.
+
+### Web Browser Vulnerabilities
+
+* Inappropriate configuration
+* Unnecessary or untrusted add-ons
+* Malware or executables
+* Not applying security updates
+
+Browser settings of concern include:
+
+* Security settings
+* Privacy settings
+* Allowed protocols
+* Pop-up settings
+* Cookies
+* Scripts
+
+### Browser Protection
+
+* Configure the browser appropriately.
+* Keep the browser updated.
+* Disable or remove unnecessary/untrusted add-ons.
+* Pay attention to certificate warnings.
+* Configure the operating system properly.
+* Use a reputable antivirus program.
+
+## Web Server Vulnerabilities
+
+Common problems include:
+
+* Default users and permissions not changed
+* Sample files/scripts not removed
+* Default configuration not changed
+* Incorrect file/directory permissions
+* Unpatched security defects
+
+Other possible attacks include:
+
+* DNS attacks
+* URL poisoning
+* Man-in-the-middle attacks
+* Password cracking
+* Cookie poisoning
+* Buffer overflows
+* SQL injection
+
+### Web Server Protection
+
+* Change or disable default users and settings.
+* Regularly patch the web server and operating system.
+* Remove unnecessary sample files and scripts.
+* Set file and directory permissions appropriately.
+* Use Least Privilege.
+* Use strong passwords.
+* Only keep necessary ports and services active.
+* Encrypt traffic when necessary.
+* Keep data files off the web server.
+* Monitor logs.
+* Disable tracing and debugging when not needed.
+* Check certificate validity.
+* Use separate physical servers for different services when possible.
+* Do not allow local logins on the web server.
+* Validate server-side session IDs.
+* Regularly scan for vulnerabilities.
+* Perform input validation and boundary checks.
+
+## Web Application Vulnerabilities
+
+Common vulnerabilities include:
+
+* SQL Injection
+* Command Injection
+* Buffer Overflow
+* Cross-Site Scripting
+* Cookie Poisoning
+* Session Hijacking
+
+Many of these attacks happen because user inputs are not properly validated.
+
+### SQL Injection
+
+* Happens when web application inputs are used to create SQL queries without proper validation.
+* Can occur through login pages or other web forms.
+* Can potentially bypass authentication.
+* Can allow attackers to:
+  * Understand database structure
+  * Get data from databases
+  * Add, modify, or delete data
+  * Bypass authentication
+  * Execute commands remotely
+* Error messages should be customized so they do not reveal unnecessary information.
+
+### Command Injection
+
+* Uses specially created input to gain shell access to the underlying web server.
+* Can inject additional commands into the system.
+* Can also inject code into system files or execute scripts.
+
+### Buffer Overflow
+
+* Happens when an application writes more data to memory than the location can hold.
+* Usually caused by missing bounds checks or input validation.
+* Extra data can overwrite adjacent memory.
+* Can:
+  * Alter program execution
+  * Control program execution
+  * Modify internal variables
+  * Cause incorrect outputs
+  * Cause programs or systems to shut down
+* Two types:
+  * Stack Based Buffer Overflow
+  * Heap Based Buffer Overflow
+
+### Cross-Site Scripting
+
+* Usually happens when inputs are not validated.
+* An attacker embeds a client-side script into a web form.
+* The server stores the script and sends it to another user.
+* The script then executes in the other user's browser.
+* Can redirect users to malicious servers, exploit user privileges, or steal session information.
+
+### Cookie Poisoning
+
+* Can happen through Cross-Site Scripting or phishing.
+* An attacker can steal a user's cookie.
+* The attacker can modify the cookie and use it to carry out unauthorized actions.
+
+### Session Hijacking
+
+* Involves taking over an existing user session.
+* Session Sidejacking → attacker tracks traffic and takes over a session.
+* Session Prediction → attacker studies session IDs and attempts to predict valid ones.
+* Session Fixation → attacker gets a session ID and causes the victim to use that same session.
+* Session information can also be stolen through cookies or malicious scripts.
+
+## Preventing Web Application Vulnerabilities
+
+* Validate all inputs.
+* Check input format, boundaries, and acceptable values.
+* Configure web applications appropriately.
+* Regularly patch web, application, and database servers.
+* Do not save login credentials in the browser.
+* Do not save unnecessary information in the browser.
+* Log out when finished.
+* Use strong encryption where needed.
+* Do not store encryption keys on the web server.
+* Define appropriate access rights.
+* Use proper logout mechanisms.
+* Check that certificates are valid and have not expired.
+* Manage cookies properly.
+* Regularly perform vulnerability scans and penetration testing.
+
+## SSL and Digital Certificates
+
+* SSL secures communication between a web server and client browser.
+* SSL uses public key encryption to exchange symmetric encryption keys.
+* The symmetric key is then used to encrypt communication.
+* Digital certificates authenticate the web server.
+* Certificates are issued by trusted certificate authorities.
+* SSL provides confidentiality and helps protect the integrity of transmitted data.
+
+### SSL Process
+
+1. Browser requests the web server's digital certificate.
+2. Web server provides the certificate.
+3. Browser checks the certificate and the server's public key.
+4. The web server proves it has the corresponding private key.
+5. Browser sends its request using the shared symmetric key.
+6. Web server responds using the shared symmetric key.
+
+### Certificate Warnings
+
+A browser may warn when:
+
+* The certificate is invalid or expired.
+* The certificate is not signed by a recognized certificate authority.
+* The name on the certificate does not match the server's domain.
+
+TLS is an improvement of SSL.
 
 
 ## Access Control Lab (Part 1)
