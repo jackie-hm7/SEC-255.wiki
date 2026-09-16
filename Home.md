@@ -1,5 +1,5 @@
 # SEC-250
-This is my tech journal for SEC-250 FA26. It will include labs done in class and notes from lectures and readings.
+This is my tech journal for SEC-250 FA26. It will include labs done in class, assignments, and notes from lectures and readings.
 
 ## [Week 1](https://github.com/jackie-hm7/SEC-255/wiki/Week-1)
 
