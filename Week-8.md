@@ -1,6 +1,6 @@
-# Lecture (Mod 9)
+# Lecture (Mod 8)
 
-# Module 9 – Network Security
+# Module 8 – Network Security
 
 ## Vocab
 * Network Topology: The arrangement of devices and connections in a network.
